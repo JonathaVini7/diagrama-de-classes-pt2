@@ -1,0 +1,53 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+' ========================
+' Classe Base
+' ========================
+class Entidade {
+  - id: int
+  - dataCriacao: Date
+  - dataAtualizacao: Date
+}
+
+' ========================
+' Entidades de Domínio
+' ========================
+class Cliente
+class Fornecedor
+class Produto
+class Compra
+class Venda
+
+' ========================
+' Itens de Compra e Venda
+' ========================
+class ItemCompra {
+  - quantidade: int
+  - precoUnitario: double
+}
+
+class ItemVenda {
+  - quantidade: int
+  - precoUnitario: double
+}
+
+' ========================
+' Heranças (Generalização)
+' ========================
+Cliente -|> Entidade
+Fornecedor -|> Entidade
+Produto -|> Entidade
+Compra -|> Entidade
+Venda -|> Entidade
+ItemCompra -|> Entidade
+ItemVenda -|> Entidade
+
+' ========================
+' Relacionamentos
+' ========================
+Cliente --> Venda : realiza
+Fornecedor --> Compra : fornece
+
+Co
